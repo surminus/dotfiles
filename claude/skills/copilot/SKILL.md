@@ -121,7 +121,7 @@ gh api repos/<owner>/<repo>/pulls/<n>/comments/<first comment databaseId>/replie
 The reply is short and plain. For a fix, say how the behaviour has changed;
 there is no need to link a commit, unless you pushed a `fixup!` for the
 reviewer to see on its own. For no change, give the reason in a sentence or
-two. Sign every reply off on its own line with `~ 𝒞𝓁𝒶𝓊𝒹𝑒`.
+two. Sign every reply off on its own line with `-- Added by Claude Code`.
 
 Then resolve the thread:
 
