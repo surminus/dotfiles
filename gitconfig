@@ -17,6 +17,7 @@
 
   amend    = commit --amend
   amendf   = commit --amend --no-edit
+  changes  = log -p --reverse main..HEAD
   co       = !sh -c 'git stash; git stash apply; git checkout "$@"'
   cp       = cherry-pick
   del      = branch -D
