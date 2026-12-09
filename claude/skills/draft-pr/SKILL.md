@@ -28,8 +28,11 @@ Use the worktree for the current piece of work in this session, otherwise the
 current branch's worktree (`git -C <repo> worktree list`). Run every command
 against it with `git -C <wt>` or `env -C <wt>`.
 
-If the branch is `main` (or the repo's default branch), stop and ask Laura for
-a branch name rather than committing there.
+If the branch is the repo's default branch, stop and ask Laura for a branch
+name rather than committing there.
+
+Work out `<base>` as the `git` skill's "Find the base branch" describes, then
+`git -C <wt> fetch origin <base>`.
 
 Read fresh state before acting: `git -C <wt> status`, `git -C <wt> log --oneline
 origin/<base>..HEAD`, and `gh pr view` to check whether a PR already exists. If
@@ -50,8 +53,8 @@ If there is nothing uncommitted and nothing ahead of the base, stop and say so.
 ## 3. Review
 
 If the `local-review` skill is available, run it and address what it finds.
-Fold each fix into the commit it belongs to (amend or fixup and autosquash
-with `--keep-base`). Note any finding you chose not to act on, with why, for
+Fold each fix into the commit it belongs to (fixup, then autosquash with
+`--keep-base`). Note any finding you chose not to act on, with why, for
 the report. If the skill is not available, skip this step and say so.
 
 ## 4. Ticket

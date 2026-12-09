@@ -16,7 +16,7 @@ target, keeping the same base, then push with `--force-with-lease`.
 
 Work on the branch Laura means: the one named in her message, otherwise the one
 from the current piece of work in this session, otherwise the current branch.
-If that branch is `main`, stop and say so.
+If that branch is the repo's default branch, stop and say so.
 
 Find its worktree with `git -C <repo> worktree list` and run every git command
 against it with `git -C <worktree path>`.
@@ -26,8 +26,11 @@ against it with `git -C <worktree path>`.
 1. `git -C <wt> status --porcelain`. If anything is uncommitted, stop and ask
    Laura what to do with it. Do not stash or commit it yourself.
 2. Work out the base branch: `gh pr view --json baseRefName --jq .baseRefName`
-   from the worktree (`env -C <wt> gh ...`), falling back to `main` when there
-   is no PR.
+   from the worktree (`env -C <wt> gh ...`). For a stacked PR this is the
+   branch below it. With no PR, use the remote's default branch:
+   `git -C <wt> symbolic-ref --short refs/remotes/origin/HEAD`, minus the
+   `origin/` prefix. If that fails, run `git -C <wt> remote set-head origin -a`
+   and try again.
 3. `git -C <wt> fetch origin <base> <branch>`.
 4. If `origin/<branch>` has commits that are not in the local branch
    (`git -C <wt> log --oneline HEAD..origin/<branch>`), stop and show them.
@@ -39,7 +42,7 @@ against it with `git -C <worktree path>`.
 ## Squash
 
 Keep the existing base so the squash does not also pull in a rebase onto newer
-`main`:
+`<base>`:
 
 ```
 git -C <wt> -c sequence.editor=: rebase -i --autosquash --keep-base origin/<base>

@@ -16,7 +16,7 @@ belongs to, with `--force-with-lease`.
 
 Use the PR or branch Laura names, otherwise the one for the current piece of
 work in this session, otherwise `gh pr view` from the current branch. If the
-branch is `main`, stop and say so.
+branch is the repo's default branch, stop and say so.
 
 Note `<owner/repo>`, `<n>`, the head branch and the base branch
 (`gh pr view <n> --json headRefName,baseRefName`). Find the branch's worktree
@@ -98,7 +98,7 @@ Keep the existing base, so the squash does not also rebase onto newer
 `<base>`:
 
 ```
-GIT_SEQUENCE_EDITOR=true git -C <wt> rebase -i --autosquash --keep-base origin/<base>
+git -C <wt> -c sequence.editor=: rebase -i --autosquash --keep-base origin/<base>
 ```
 
 If the rebase conflicts, `git -C <wt> rebase --abort` and ask Laura rather

@@ -96,7 +96,7 @@ into their commits, keeping the branch's base, and check the content is what
 it was before the squash:
 
 ```
-GIT_SEQUENCE_EDITOR=true git -C <wt> rebase -i --autosquash --keep-base origin/<base>
+git -C <wt> -c sequence.editor=: rebase -i --autosquash --keep-base origin/<base>
 git -C <wt> diff ORIG_HEAD HEAD
 ```
 
