@@ -152,6 +152,19 @@ Measuring loss requires impstats. Tuning belongs in a separate change from
 moving the config onto the host.
 ```
 
+## Code comments
+
+A repo's own comment rules take precedence over this section.
+
+- Default to no comment. Only write one when a competent engineer reading
+  the line would get it wrong without it: a constraint from outside the
+  code, a deliberate deviation, a workaround, or why a simpler version breaks
+- Never narrate the code, the change ("now uses X"), a decision the code
+  already shows, or session context. Never write a bare pointer ("see
+  IDR-041") in place of a reason
+- Cut every comment you keep to one line where possible. Over two lines is
+  wrong until proven otherwise
+
 ## Commits and PRs
 
 Do not create git commits or open/edit PRs on Laura's behalf unless she
