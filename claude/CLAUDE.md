@@ -164,6 +164,8 @@ A repo's own comment rules take precedence over this section.
   IDR-041") in place of a reason
 - Cut every comment you keep to one line where possible. Over two lines is
   wrong until proven otherwise
+- Exception: exported Go identifiers and public functions and methods always
+  have a doc comment saying what they are for
 
 ## Commits and PRs
 
